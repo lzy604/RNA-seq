@@ -1,0 +1,21 @@
+import csv
+from pathlib import Path
+
+with open(config['samples']) as handle:
+    rows = list(csv.DictReader(handle, delimiter='\t'))
+if not rows:
+    raise ValueError('Sample sheet is empty; add FASTQ paths before running.')
+READS = {}
+for row in rows:
+    key = row['read_id']
+    if not key or key in READS or not all(c.isalnum() or c in '._-' for c in key):
+        raise ValueError(f'Invalid or duplicate read_id: {key}')
+    READS[key] = row['fastq']
+    if not Path(READS[key]).is_file():
+        raise ValueError(f'FASTQ not found: {READS[key]}')
+
+rule all:
+    input:
+        'results/01_qc/multiqc/multiqc_report.html'
+
+include: 'rules/qc.smk'

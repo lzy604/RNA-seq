@@ -1,0 +1,2 @@
+# RNA-seq starter: phase 1
+Requires Snakemake 8+ with compatible Slurm executor plugin and Biowulf FastQC/MultiQC modules. Versions and cluster execution are not yet validated. Run from the project directory with an explicit Snakefile, configfile and profile. reads.tsv contains one row per FASTQ, including separate mates and lanes. This is QC only, not alignment or DE. Use unique read IDs. Do not commit real sample metadata. Module commands require the cluster module initialization to be available in job shells.

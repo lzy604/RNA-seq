@@ -1,0 +1,19 @@
+
+# Operating system
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# Snakemake and analysis outputs
+.snakemake/
+results/
+logs/
